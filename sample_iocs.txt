@@ -1,0 +1,10 @@
+# Sample IOCs for testing. Replace with IOCs from your own phishing / PCAP cases.
+# Public DNS (should come back clean)
+8.8.8.8
+1.1.1.1
+# Private IP (skipped on purpose)
+192.168.1.20
+# EICAR test file SHA256 (a harmless antivirus test string; engines flag it)
+275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f
+# Defanged domain (the script un-defangs it)
+example[.]com
