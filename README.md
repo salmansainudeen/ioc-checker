@@ -30,9 +30,31 @@ python3 ioc_checker.py sample_iocs.txt -o results.csv
 
 ## Example output
 
-> _Run it on `sample_iocs.txt` and paste your real terminal output and a screenshot of `results.csv` here._
+Without API keys the script stops before any lookup, so you can check it's wired up first:
 
-![results](screenshots/results.png)
+```text
+$ python3 ioc_checker.py sample_iocs.txt
+Set ABUSEIPDB_KEY and/or VT_API_KEY first (see the README).
+```
+
+This is how it reads `sample_iocs.txt` before any lookup: comment lines dropped, `example[.]com` un-defanged, each IOC classified (real output of `load_iocs()` and `classify()`):
+
+```text
+8.8.8.8                                                            ip
+1.1.1.1                                                            ip
+192.168.1.20                                                       private_ip   (skipped, never looked up)
+275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f   sha256
+example.com                                                        domain
+```
+
+With keys set, each line prints as `[verdict] ioc (type)`, for example `[skip] 192.168.1.20 (skipped: private IP)`, and the CSV gets the columns `ioc, type, abuse_score, abuse_reports, country, vt_malicious, vt_total, verdict, note`.
+
+## Test status
+
+| Part | Status |
+|---|---|
+| Parsing, un-defanging, classifying, skipping private IPs | Tested on `sample_iocs.txt` (output above) |
+| Live AbuseIPDB and VirusTotal lookups | Needs my API keys; live run not pasted here yet |
 
 ## Verdict logic
 
@@ -48,6 +70,7 @@ Thresholds are a starting point; a real SOC would tune them against its own fals
 
 - Reputation is not proof: a clean result doesn't mean safe (new infrastructure has no history).
 - Free API tiers are slow for big lists.
+- If a lookup fails (network error, bad key, rate limit), the row's verdict still reads "No known bad reputation" and the error is only in the `note` column. Check `note` before trusting a clean verdict; next fix is a separate `LOOKUP FAILED` verdict.
 - Next: URLhaus / AlienVault OTX lookups, JSON output for SIEM ingestion, caching repeated lookups.
 
 ## How I'd explain it in an interview
@@ -63,4 +86,4 @@ Thresholds are a starting point; a real SOC would tune them against its own fals
 **What does a 404 from VirusTotal mean?** VirusTotal has never seen that file. For a hash in a phishing attachment, that's interesting in itself: it could be new or targeted malware.
 
 ---
-_Built with AI assistance; I ran, tested and documented it myself._
+_Built with AI assistance. The output above is from real runs; live lookups need API keys._
