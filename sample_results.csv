@@ -1,0 +1,6 @@
+ioc,type,abuse_score,abuse_reports,country,vt_malicious,vt_total,verdict,note
+8.8.8.8,ip,0,263,US,0,92,No known bad reputation,
+1.1.1.1,ip,0,352,AU,0,92,No known bad reputation,
+192.168.1.20,private_ip,,,,,,,skipped: private IP
+275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f,sha256,,,,65,73,MALICIOUS - escalate,
+example.com,domain,,,,0,92,No known bad reputation,
