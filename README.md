@@ -79,6 +79,3 @@ Thresholds are a starting point; a real SOC would tune them against its own fals
 **Why use environment variables for the API keys?** So keys never end up in the code or on GitHub, where bots scrape leaked keys within minutes.
 
 **What does a 404 from VirusTotal mean?** VirusTotal has never seen that file. For a hash in a phishing attachment, that's interesting in itself: it could be new or targeted malware.
-
----
-_Built with AI assistance; I ran, tested and documented it myself._
